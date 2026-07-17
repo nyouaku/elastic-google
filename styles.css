@@ -1,0 +1,513 @@
+/* ==========================================================================
+   Elastic Google — child skin of Roundcube Elastic
+   This file ONLY overrides visual presentation. It never touches markup,
+   roundcube:* template tags, or the placeholder engine. Selectors target
+   the DOM structure that Elastic (Roundcube 1.7.x) already renders.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design tokens
+   -------------------------------------------------------------------------- */
+:root {
+  --google-blue: #1A73E8;
+  --google-blue-hover: #1967D2;
+  --google-blue-tint: #D2E3FC;
+  --google-blue-tint-text: #174EA6;
+  --google-red: #D93025;
+  --surface: #FFFFFF;
+  --background: #F6F8FC;
+  --border: #DADCE0;
+  --text: #202124;
+  --secondary: #5F6368;
+  --hover: #F1F3F4;
+  --hover-soft: #F8F9FA;
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-pill: 24px;
+
+  --shadow-sm: 0 1px 2px 0 rgba(60, 64, 67, 0.30), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+  --shadow-md: 0 1px 3px 0 rgba(60, 64, 67, 0.30), 0 4px 8px 3px rgba(60, 64, 67, 0.15);
+
+  --transition-fast: 200ms ease;
+
+  --font-family: "Roboto", Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #303134;
+    --background: #202124;
+    --border: #5F6368;
+    --text: #E8EAED;
+    --secondary: #9AA0A6;
+    --hover: #3C4043;
+    --hover-soft: #35363A;
+    --google-blue-tint: #2A3A4E;
+    --google-blue-tint-text: #AECBFA;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Base / typography
+   -------------------------------------------------------------------------- */
+html, body,
+.skin-elastic {
+  font-family: var(--font-family) !important;
+  color: var(--text);
+  background: var(--background);
+}
+
+body { background: var(--background) !important; }
+
+a { color: var(--google-blue); }
+a:hover { color: var(--google-blue-hover); }
+
+/* --------------------------------------------------------------------------
+   3. Login screen
+   -------------------------------------------------------------------------- */
+body.iframe.login,
+#login-form,
+.pagetitle {
+  background: var(--background);
+}
+
+#login-form {
+  animation: elasticGoogleFadeUp 420ms ease both;
+}
+
+#login-form .box,
+#login-form form {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  border: none;
+  padding: 40px 36px;
+}
+
+#login-form .form-control,
+#login-form input[type="text"],
+#login-form input[type="password"] {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  padding: 12px 14px;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+#login-form input:focus {
+  border-color: var(--google-blue);
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+  outline: none;
+}
+
+#login-form button.button,
+#login-form input[type="submit"] {
+  background: var(--google-blue);
+  border: none;
+  border-radius: var(--radius-pill);
+  color: #fff;
+  padding: 10px 28px;
+  font-weight: 500;
+  transition: background var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+#login-form button.button:hover,
+#login-form input[type="submit"]:hover {
+  background: var(--google-blue-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+@keyframes elasticGoogleFadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* --------------------------------------------------------------------------
+   4. Sidebar / folder list
+   -------------------------------------------------------------------------- */
+#layout-sidebar,
+#sidebar-menu {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  margin: 8px;
+  padding: 8px;
+  border: none;
+}
+
+#folderlist,
+#folderlist ul {
+  padding: 4px;
+}
+
+#folderlist li a,
+#folderlist li.mailbox > a {
+  border-radius: var(--radius-pill);
+  padding: 10px 16px;
+  margin: 2px 4px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: background var(--transition-fast), color var(--transition-fast);
+  color: var(--text);
+}
+
+#folderlist li a .icon {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#folderlist li a:hover {
+  background: var(--hover);
+}
+
+#folderlist li.mailbox.selected > a,
+#folderlist li.mailbox.active > a {
+  background: var(--google-blue-tint);
+  color: var(--google-blue-tint-text);
+  font-weight: 500;
+}
+
+#folderlist li.mailbox .unreadcount {
+  margin-left: auto;
+  color: inherit;
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   5. Toolbar
+   -------------------------------------------------------------------------- */
+#toolbar,
+#messagestoolbar,
+.toolbar {
+  height: 56px;
+  min-height: 56px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+}
+
+#toolbar a.button,
+#messagestoolbar a.button,
+.toolbar a.button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition-fast);
+  background: transparent;
+}
+
+#toolbar a.button:hover,
+#messagestoolbar a.button:hover,
+.toolbar a.button:hover {
+  background: var(--hover);
+}
+
+#toolbar a.button.disabled,
+.toolbar a.button.disabled {
+  opacity: 0.35;
+}
+
+/* --------------------------------------------------------------------------
+   6. Message list
+   -------------------------------------------------------------------------- */
+#messagelist,
+.messagelist,
+table.messagelist {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+#messagelist tr,
+.messagelist tr {
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition-fast);
+}
+
+#messagelist tr td,
+.messagelist tr td {
+  padding: 10px 12px;
+}
+
+#messagelist tr:hover,
+.messagelist tr:hover {
+  background: var(--hover-soft);
+}
+
+#messagelist tr.selected,
+.messagelist tr.selected {
+  background: var(--google-blue-tint) !important;
+}
+
+#messagelist tr.unread td,
+.messagelist tr.unread td,
+#messagelist tr.unread .subject,
+.messagelist tr.unread .subject {
+  font-weight: 700;
+  color: var(--text);
+}
+
+#messagelist tr:not(.unread) td,
+.messagelist tr:not(.unread) td {
+  font-weight: 400;
+  color: var(--secondary);
+}
+
+/* --------------------------------------------------------------------------
+   7. Reading pane
+   -------------------------------------------------------------------------- */
+#messagecontframe,
+#message-objects,
+.message-partheaders,
+.messageframe,
+#preview-pane .boxcontent {
+  background: transparent;
+}
+
+.message-partheaders,
+#message-header {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 20px 24px;
+  margin: 12px;
+}
+
+.message-header .subject {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.message-header .sender,
+.message-header .contact-name {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.message-header .contact-photo,
+.contactphoto img {
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.message-header .date,
+.message-header .messagedate {
+  color: var(--secondary);
+  font-size: 0.8rem;
+}
+
+/* Attachments as cards */
+.message-partheaders .attachment,
+ul.attachmentslist li,
+.attachment-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--hover-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  margin: 4px;
+  transition: box-shadow var(--transition-fast);
+}
+
+.attachment-list li:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.attachment-list li .attachment-size {
+  color: var(--secondary);
+  font-size: 0.75rem;
+}
+
+.attachment-list li .download-btn,
+.attachment-list li a.download {
+  margin-left: auto;
+  color: var(--google-blue);
+}
+
+/* --------------------------------------------------------------------------
+   8. Compose window
+   -------------------------------------------------------------------------- */
+#compose-container,
+.compose-window,
+body.iframe.compose {
+  background: var(--background);
+}
+
+#composeview-top,
+.compose-header {
+  background: var(--surface);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  box-shadow: var(--shadow-md);
+  border-bottom: 1px solid var(--border);
+}
+
+#compose-container .popup,
+.composebody-wrapper {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+#compose-buttons .btn-primary,
+#compose-buttons .send,
+button.send,
+input#sendmenu-button {
+  background: var(--google-blue);
+  border: none;
+  border-radius: var(--radius-pill);
+  color: #fff;
+  padding: 8px 24px;
+  font-weight: 500;
+  transition: background var(--transition-fast);
+}
+
+#compose-buttons .btn-primary:hover,
+button.send:hover {
+  background: var(--google-blue-hover);
+}
+
+/* --------------------------------------------------------------------------
+   9. Form elements
+   -------------------------------------------------------------------------- */
+input.form-control,
+textarea.form-control,
+select.form-control,
+input[type="text"],
+input[type="email"],
+input[type="search"],
+input[type="password"] {
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--google-blue);
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+  outline: none;
+}
+
+/* --------------------------------------------------------------------------
+   10. Button system
+   -------------------------------------------------------------------------- */
+.btn,
+.button,
+button {
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  transition: background var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.btn-primary,
+.button.mainaction {
+  background: var(--google-blue);
+  color: #fff;
+  border: none;
+}
+
+.btn-primary:hover,
+.button.mainaction:hover {
+  background: var(--google-blue-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary,
+.button.secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover,
+.button.secondary:hover {
+  background: var(--hover);
+}
+
+.btn-danger,
+.button.delete {
+  background: var(--surface);
+  color: var(--google-red);
+  border: 1px solid var(--border);
+}
+
+.btn-danger:hover,
+.button.delete:hover {
+  background: #FCE8E6;
+}
+
+/* Minimum tap target for accessibility */
+.btn,
+.button,
+a.button,
+button {
+  min-height: 40px;
+  min-width: 40px;
+}
+
+/* --------------------------------------------------------------------------
+   11. Accessibility — visible focus states
+   -------------------------------------------------------------------------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+.btn:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--google-blue);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   12. Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  #layout-sidebar {
+    margin: 4px;
+  }
+}
+
+@media (max-width: 768px) {
+  #layout-sidebar {
+    position: fixed;
+    left: -100%;
+    transition: left var(--transition-fast);
+    z-index: 100;
+    height: 100%;
+  }
+
+  #layout-sidebar.opened {
+    left: 0;
+  }
+
+  #toolbar,
+  #messagestoolbar {
+    height: 48px;
+    min-height: 48px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   13. Reduced motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

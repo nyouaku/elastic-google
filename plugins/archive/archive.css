@@ -1,0 +1,5 @@
+/* Elastic Google — archive plugin
+   The Archive button is a standard toolbar icon button, so it already
+   inherits the circular hover style defined in /styles.css (section 5:
+   Toolbar). No plugin-specific override is required; this file exists
+   as a placeholder in case a future Elastic update adds custom markup. */

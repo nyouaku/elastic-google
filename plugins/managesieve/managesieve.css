@@ -1,0 +1,22 @@
+/* Elastic Google — managesieve (filters) plugin override
+   Loaded automatically by Roundcube's skin plugin CSS mechanism
+   because the parent skin (Elastic) already includes this plugin's
+   base stylesheet; this file only adjusts colors/radii to match. */
+
+#filter-form .form-control,
+#filtersetslist,
+#filterslist {
+  border-radius: 8px;
+  border-color: var(--border, #DADCE0);
+}
+
+#filterslist tr.selected,
+#filtersetslist tr.selected {
+  background: var(--google-blue-tint, #D2E3FC) !important;
+  color: var(--google-blue-tint-text, #174EA6);
+}
+
+#filter-form .footer .button,
+#filter-actions .button {
+  border-radius: 24px;
+}

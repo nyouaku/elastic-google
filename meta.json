@@ -1,13 +1,19 @@
 {
-    "name": "Elastic Google",
-    "version": "1.0.0",
-    "description": "Google-inspired Material Design skin for Roundcube based on Elastic skin",
-    "license": "GPL-3.0-or-later",
-    "author": "Roundcube Community",
-    "compatible_with": "1.7.x",
-    "requires": {
-        "roundcube": ">=1.7.0"
-    },
-    "type": "skin",
-    "preview": "preview.png"
+  "name": "Elastic Google",
+  "author": "Custom Skin Developer",
+  "url": "",
+  "license": "GPL",
+  "license-url": "https://www.gnu.org/licenses/gpl.html",
+  "extends": "elastic",
+  "localization": false,
+  "config": [],
+  "meta": {
+    "viewport": "width=device-width, initial-scale=1.0, shrink-to-fit=no, maximum-scale=1.0",
+    "theme-color": "#1A73E8"
+  },
+  "links": {
+    "stylesheet": [
+      "/styles.css"
+    ]
+  }
 }
