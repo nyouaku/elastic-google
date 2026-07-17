@@ -1,0 +1,13 @@
+{
+    "name": "Elastic Google",
+    "version": "1.0.0",
+    "description": "Google-inspired Material Design skin for Roundcube based on Elastic skin",
+    "license": "GPL-3.0-or-later",
+    "author": "Roundcube Community",
+    "compatible_with": "1.7.x",
+    "requires": {
+        "roundcube": ">=1.7.0"
+    },
+    "type": "skin",
+    "preview": "preview.png"
+}
